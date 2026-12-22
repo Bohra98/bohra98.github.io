@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-page="resume">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Yuvraj Bohra, Senior Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Resume of Yuvraj Bohra: senior full-stack engineer, frontend architecture and AI engineering. Experience at Coforge, Tridhya Tech and Epistic Technologies."
+    />
+    <link rel="canonical" href="https://bohra98.github.io/resume.html" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without blocking first paint; system fallbacks show until they arrive. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      onload="
+        this.onload = null
+        this.rel = 'stylesheet'
+      "
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      />
+    </noscript>
+    <script type="module" crossorigin src="/assets/resume-zWxLYBYs.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/index-Bc966YrO.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dk-ZKReL.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
