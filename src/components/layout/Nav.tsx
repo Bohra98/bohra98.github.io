@@ -53,7 +53,7 @@ export function Nav() {
         )}
       >
         <nav aria-label="Primary" data-nav-entrance="" className="page-x flex h-14 items-center justify-between gap-6">
-          <a href="#top" className="text-[0.9375rem] font-semibold tracking-tight [font-stretch:112%]">
+          <a href="#top" className="text-[0.9375rem] font-semibold tracking-tight font-stretch-112%">
             {profile.name}
             <span className="sr-only">, back to top</span>
           </a>
@@ -85,7 +85,7 @@ export function Nav() {
               <li>
                 <a
                   href={contact.resume}
-                  className="ml-3 inline-flex h-8 items-center rounded-full px-4 text-sm font-medium text-ink ring-1 ring-inset ring-ink/25 transition-[background-color,transform] duration-ui ease-out hover:bg-ink/[0.06] active:scale-[0.97]"
+                  className="ml-3 inline-flex h-8 items-center rounded-full px-4 text-sm font-medium text-ink ring-1 ring-inset ring-ink/25 transition-[background-color,transform] duration-ui ease-out hover:bg-ink/6 active:scale-[0.97]"
                 >
                   Resume
                 </a>
@@ -113,7 +113,7 @@ export function Nav() {
                 <span
                   className={cn(
                     'absolute bottom-0 left-0 h-[1.5px] w-4 bg-ink transition-transform duration-ui ease-out',
-                    open && '-translate-y-[4.5px] -rotate-45',
+                    open && 'translate-y-[-4.5px] -rotate-45',
                   )}
                 />
               </span>

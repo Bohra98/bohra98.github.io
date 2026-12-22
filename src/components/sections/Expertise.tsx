@@ -92,14 +92,14 @@ export function Expertise() {
           </Reveal>
         </div>
 
-        <div ref={root} className="mt-14 grid items-center gap-10 lg:grid-cols-12 [&>*]:min-w-0">
+        <div ref={root} className="mt-14 grid items-center gap-10 lg:grid-cols-12 *:min-w-0">
           {/* The illustration. */}
-          <div className="relative mx-auto w-full max-w-[34rem] lg:col-span-7 lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-136 lg:col-span-7 lg:max-w-none">
             <svg viewBox="-70 -10 740 620" className="h-auto w-full" aria-hidden="true">
               <g data-dna-ring="">
                 <circle cx={C} cy={C} r={R_OUT} className="fill-none stroke-ink/10" strokeDasharray="2 6" />
                 <circle cx={C} cy={C} r={R_IN} className="fill-none stroke-ink/10" />
-                <circle cx={C} cy={C} r={R_IN - 46} className="fill-accent/[0.04] stroke-ink/[0.06]" />
+                <circle cx={C} cy={C} r={R_IN - 46} className="fill-accent/4 stroke-ink/6" />
               </g>
               {skills.map((g, i) =>
                 places.map((pl, j) => {
@@ -193,7 +193,9 @@ export function Expertise() {
               {skills.map((g, i) => (
                 <button
                   key={g.id}
-                  ref={(el) => (tabRefs.current[i] = el)}
+                  ref={(el) => {
+                    tabRefs.current[i] = el
+                  }}
                   role="tab"
                   type="button"
                   id={`${uid}-tab-${g.id}`}
@@ -215,7 +217,7 @@ export function Expertise() {
               role="tabpanel"
               id={`${uid}-panel`}
               aria-labelledby={`${uid}-tab-${s.id}`}
-              className="mt-8 border-t border-ink/15 pt-6"
+              className="mt-8 border-t rule pt-6"
             >
               <h3 key={s.id} className="type-h3 dna-in">
                 {s.title}

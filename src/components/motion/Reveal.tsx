@@ -36,7 +36,7 @@ export function MaskLines({ lines, className, lineClassName, trigger = 'view' }:
   return (
     <span data-mask={trigger} className={cn('block', className)}>
       {lines.map((text) => (
-        <span key={text} className={cn('block overflow-hidden pb-[0.08em] -mb-[0.08em]', lineClassName)}>
+        <span key={text} className={cn('block overflow-hidden pb-[0.08em] mb-[-0.08em]', lineClassName)}>
           <span data-mask-line="" className="block will-change-transform">
             {text}
           </span>
@@ -56,7 +56,7 @@ export function SplitChars({ text }: { text: string }) {
       <span className="sr-only">{text}</span>
       <span data-chars="" aria-hidden="true" className="block">
         {[...text].map((ch, i) => (
-          <span key={i} className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
+          <span key={i} className="mb-[-0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
             <span data-char="" className="inline-block">
               {ch}
             </span>

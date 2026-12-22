@@ -109,9 +109,9 @@ export function TechExplorer({ stageReady }: { stageReady: boolean }) {
           ref={tip}
           aria-hidden="true"
           data-flip="false"
-          className="tech-tip pointer-events-none absolute left-0 top-0 z-10 w-max max-w-[16.5rem]"
+          className="tech-tip pointer-events-none absolute left-0 top-0 z-10 w-max max-w-66"
         >
-          <div key={tech.id} className="tech-tip-card rounded-[3px] border border-ink/15 bg-bg px-3.5 py-2.5 shadow-[0_14px_34px_-16px_rgb(0_0_0/0.45)]">
+          <div key={tech.id} className="tech-tip-card rounded-[3px] border rule bg-bg px-3.5 py-2.5 shadow-[0_14px_34px_-16px_rgb(0_0_0/0.45)]">
             <p className="drawing-label text-accent">{tech.category}</p>
             <p className="mt-1 text-[1.0625rem] font-semibold leading-tight tracking-tight text-ink">{tech.name}</p>
             <p className="mt-1 text-sm leading-snug text-muted">{tech.where}</p>

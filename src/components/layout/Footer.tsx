@@ -5,9 +5,9 @@ export function Footer() {
   const time = useClock(profile.timeZone)
 
   return (
-    <footer className="relative z-[1]">
+    <footer className="relative z-1">
       <div className="page-x">
-        <div data-reveal="" className="flex flex-col gap-4 border-t border-ink/15 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div data-reveal="" className="flex flex-col gap-4 border-t rule py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} {profile.name}, {profile.location}.{' '}
           <span className="tabular-nums" aria-label={`Local time in Bengaluru: ${time}`}>

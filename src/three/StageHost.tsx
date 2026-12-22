@@ -10,13 +10,12 @@ const Stage = lazy(() => import('./Stage'))
  */
 export function StageHost() {
   const [quality, setQuality] = useState<Quality | null>(null)
-  const [reduced, setReduced] = useState(false)
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [lost, setLost] = useState(false)
   const onLost = useCallback(() => setLost(true), [])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduced(mq.matches)
     const onChange = () => setReduced(mq.matches)
     mq.addEventListener?.('change', onChange)
 

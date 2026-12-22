@@ -1,8 +1,179 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: rgb(var(--bg));
+  --color-elev: rgb(var(--elev));
+  --color-surface: rgb(var(--surface));
+  --color-card: rgb(var(--card));
+  --color-ink: rgb(var(--ink));
+  --color-muted: rgb(var(--muted));
+  --color-accent: rgb(var(--accent));
+  --color-onAccent: rgb(var(--on-accent));
+
+  /* --font-sans, --font-serif and --font-mono come from the theme blocks below
+     (per site/resume), which override Tailwind's defaults; only the alias lives here. */
+  --font-display: var(--font-serif);
+
+  --container-page: 84rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --transition-duration-press: 140ms;
+  --transition-duration-ui: 200ms;
+  --transition-duration-panel: 280ms;
+}
 
 /*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility page-x {
+  @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12 2xl:max-w-384 2xl:px-16 min-[1920px]:max-w-[112rem] min-[2560px]:max-w-[128rem];
+}
+
+@utility eyebrow {
+  /* Resume only. */
+  @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted;
+}
+
+@utility type-display {
+  /*
+   * Type. Archivo is variable in width; wide settings carry the engineering voice.
+   * Sizes use rem + vw so they still follow browser zoom.
+   */
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+@utility type-wide {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+@utility type-h2 {
+  /* Only breaks inside a word when nothing else fits (e.g. 400% zoom). */
+  overflow-wrap: anywhere;
+  font-stretch: 108%;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 4rem);
+}
+
+@utility type-h3 {
+  font-stretch: 104%;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+}
+
+@utility lede {
+  @apply text-muted;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@utility drawing-label {
+  /* Drawing labels: the one place monospace appears, as on a technical drawing. */
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+@utility drawing-grid {
+  /* A faint drafting grid: 8 small squares to one major square. */
+  background-image:
+    linear-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.06) 1px, transparent 1px),
+    linear-gradient(rgb(var(--ink) / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ink) / 0.025) 1px, transparent 1px);
+  background-size:
+    8rem 8rem,
+    8rem 8rem,
+    1rem 1rem,
+    1rem 1rem;
+  background-position: -1px -1px;
+}
+
+@utility rule {
+  @apply border-ink/15;
+}
+
+@utility frame-browser {
+  /* Browser frame: a hairline and a quiet address bar, no fake chrome. */
+  @apply overflow-hidden rounded-xl bg-surface ring-1 ring-ink/15;
+  box-shadow: var(--shadow-lift);
+}
+
+@utility frame-phone {
+  @apply overflow-hidden rounded-4xl bg-[#0e0e0d] p-[3%] ring-1 ring-white/10;
+  box-shadow: var(--shadow-lift);
+
+  & > img {
+    @apply block h-auto w-full rounded-[1.6rem];
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11.5 max-w-full items-center justify-center gap-2 rounded-full px-6 text-center text-base font-medium wrap-anywhere;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-primary {
+  @apply bg-accent text-onAccent hover:bg-accent/85;
+}
+
+@utility btn-quiet {
+  @apply text-ink ring-1 ring-inset ring-ink/25 hover:bg-ink/6;
+}
+
+@utility link-draw {
+  /* Underline that draws in from the left on hover. */
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-panel) var(--ease-out);
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@layer utilities {
+  /*
  * Design system: "Drawing room & gallery". See DESIGN.md.
  *
  * Colour channels are space-separated RGB so Tailwind can add alpha (bg-ink/10).
@@ -13,77 +184,81 @@
  *   paper – Phutri's gallery wall: near-white, charcoal ink.
  * Every text pair is checked to WCAG AA.
  */
-:root,
-:root[data-theme='dark'] {
-  --bg: 22 21 20;
-  --elev: 31 30 28;
-  --surface: 42 40 37;
-  --ink: 238 233 223;
-  --muted: 168 162 151; /* 7.4:1 on bg */
-  --accent: 214 162 78; /* brass, 8.3:1 on bg */
-  --on-accent: 22 21 20;
-  --focus: 214 162 78;
-  --card: 31 30 28;
+  :root,
+  :root[data-theme='dark'] {
+    --bg: 22 21 20;
+    --elev: 31 30 28;
+    --surface: 42 40 37;
+    --ink: 238 233 223;
+    --muted: 168 162 151; /* 7.4:1 on bg */
+    --accent: 214 162 78; /* brass, 8.3:1 on bg */
+    --on-accent: 22 21 20;
+    --focus: 214 162 78;
+    --card: 31 30 28;
 
-  --shadow-lift: 0 40px 80px -40px rgb(0 0 0 / 0.75);
-  color-scheme: dark;
-}
+    --shadow-lift: 0 40px 80px -40px rgb(0 0 0 / 0.75);
+    color-scheme: dark;
+  }
 
-:root[data-theme='light'] {
-  --bg: 241 237 229;
-  --elev: 233 228 218;
-  --surface: 221 215 203;
-  --ink: 27 26 23;
-  --muted: 92 87 79; /* 6.1:1 on bg */
-  --accent: 133 86 18; /* 5.4:1 on bg */
-  --on-accent: 250 248 243;
-  --focus: 133 86 18;
-  --card: 250 248 243;
+  :root[data-theme='light'] {
+    --bg: 241 237 229;
+    --elev: 233 228 218;
+    --surface: 221 215 203;
+    --ink: 27 26 23;
+    --muted: 92 87 79; /* 6.1:1 on bg */
+    --accent: 133 86 18; /* 5.4:1 on bg */
+    --on-accent: 250 248 243;
+    --focus: 133 86 18;
+    --card: 250 248 243;
 
-  --shadow-lift: 0 40px 80px -44px rgb(40 30 10 / 0.35);
-  color-scheme: light;
-}
+    --shadow-lift: 0 40px 80px -44px rgb(40 30 10 / 0.35);
+    color-scheme: light;
+  }
 
-/* Shared tokens. */
-:root {
-  --font-sans: Archivo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: ui-serif, Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Shared tokens. */
+  :root {
+    --font-sans:
+      Archivo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      sans-serif;
+    --font-serif: ui-serif, Georgia, serif;
+    --font-mono:
+      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Strong ease-out for anything that answers the user; ease-in-out for movement on screen. */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-press: 140ms;
-  --dur-ui: 200ms;
-  --dur-panel: 280ms;
-}
+    /* Strong ease-out for anything that answers the user; ease-in-out for movement on screen. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --dur-press: 140ms;
+    --dur-ui: 200ms;
+    --dur-panel: 280ms;
+  }
 
-/* The resume page is not part of this redesign: it keeps its previous faces and palette. */
-:root[data-page='resume'] {
-  --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
-}
-:root[data-page='resume'],
-:root[data-page='resume'][data-theme='dark'] {
-  --bg: 10 10 11;
-  --elev: 17 17 19;
-  --surface: 24 24 27;
-  --ink: 237 232 223;
-  --muted: 163 160 153;
-  --accent: 120 205 235;
-  --on-accent: 6 22 30;
-  --focus: 120 205 235;
-}
-:root[data-page='resume'][data-theme='light'] {
-  --bg: 245 242 236;
-  --elev: 251 249 245;
-  --surface: 235 231 223;
-  --ink: 22 22 26;
-  --muted: 84 82 78;
-  --accent: 10 92 150;
-  --on-accent: 251 249 245;
-  --focus: 10 92 150;
+  /* The resume page is not part of this redesign: it keeps its previous faces and palette. */
+  :root[data-page='resume'] {
+    --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  :root[data-page='resume'],
+  :root[data-page='resume'][data-theme='dark'] {
+    --bg: 10 10 11;
+    --elev: 17 17 19;
+    --surface: 24 24 27;
+    --ink: 237 232 223;
+    --muted: 163 160 153;
+    --accent: 120 205 235;
+    --on-accent: 6 22 30;
+    --focus: 120 205 235;
+  }
+  :root[data-page='resume'][data-theme='light'] {
+    --bg: 245 242 236;
+    --elev: 251 249 245;
+    --surface: 235 231 223;
+    --ink: 22 22 26;
+    --muted: 84 82 78;
+    --accent: 10 92 150;
+    --on-accent: 251 249 245;
+    --focus: 10 92 150;
+  }
 }
 
 @layer base {
@@ -137,135 +312,6 @@
 }
 
 @layer components {
-  .page-x {
-    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12 2xl:max-w-[96rem] 2xl:px-16 min-[1920px]:max-w-[112rem] min-[2560px]:max-w-[128rem];
-  }
-
-  /* Resume only. */
-  .eyebrow {
-    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted;
-  }
-
-  /*
-   * Type. Archivo is variable in width; wide settings carry the engineering voice.
-   * Sizes use rem + vw so they still follow browser zoom.
-   */
-  .type-display {
-    font-stretch: 112%;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-  }
-
-  .type-wide {
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-  }
-
-
-  .type-h2 {
-    /* Only breaks inside a word when nothing else fits (e.g. 400% zoom). */
-    overflow-wrap: anywhere;
-    font-stretch: 108%;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-    font-size: clamp(2rem, 1.35rem + 2.6vw, 4rem);
-  }
-
-  .type-h3 {
-    font-stretch: 104%;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
-  }
-
-  .lede {
-    @apply text-muted;
-    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
-    line-height: 1.55;
-  }
-
-  /* Drawing labels: the one place monospace appears, as on a technical drawing. */
-  .drawing-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0;
-  }
-
-  /* A faint drafting grid: 8 small squares to one major square. */
-  .drawing-grid {
-    background-image:
-      linear-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--ink) / 0.06) 1px, transparent 1px),
-      linear-gradient(rgb(var(--ink) / 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--ink) / 0.025) 1px, transparent 1px);
-    background-size:
-      8rem 8rem,
-      8rem 8rem,
-      1rem 1rem,
-      1rem 1rem;
-    background-position: -1px -1px;
-  }
-
-  .rule {
-    @apply border-ink/15;
-  }
-
-  /* Browser frame: a hairline and a quiet address bar, no fake chrome. */
-  .frame-browser {
-    @apply overflow-hidden rounded-xl bg-surface ring-1 ring-ink/15;
-    box-shadow: var(--shadow-lift);
-  }
-
-  .frame-phone {
-    @apply overflow-hidden rounded-[2rem] bg-[#0e0e0d] p-[3%] ring-1 ring-white/10;
-    box-shadow: var(--shadow-lift);
-  }
-
-  .frame-phone > img {
-    @apply block h-auto w-full rounded-[1.6rem];
-  }
-
-
-  .btn {
-    @apply inline-flex min-h-[2.875rem] max-w-full items-center justify-center gap-2 rounded-full px-6 text-center text-base font-medium [overflow-wrap:anywhere];
-    transition:
-      transform var(--dur-press) var(--ease-out),
-      background-color var(--dur-ui) var(--ease-out),
-      color var(--dur-ui) var(--ease-out),
-      box-shadow var(--dur-ui) var(--ease-out);
-  }
-
-  .btn:active {
-    transform: scale(0.97);
-  }
-
-  .btn-primary {
-    @apply bg-accent text-onAccent hover:bg-accent/85;
-  }
-
-  .btn-quiet {
-    @apply text-ink ring-1 ring-inset ring-ink/25 hover:bg-ink/[0.06];
-  }
-
-  /* Underline that draws in from the left on hover. */
-  .link-draw {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size var(--dur-panel) var(--ease-out);
-  }
-
-  .link-draw:hover,
-  .link-draw:focus-visible {
-    background-size: 100% 1px;
-  }
-
   details > summary {
     list-style: none;
   }

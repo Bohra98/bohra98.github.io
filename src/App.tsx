@@ -24,7 +24,7 @@ function App() {
         <div ref={root}>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-100 rounded-full bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
@@ -32,7 +32,7 @@ function App() {
         <StageHost />
         <ScrollProgress />
         <Nav />
-        <main id="main" tabIndex={-1} className="relative z-[1] outline-none">
+        <main id="main" tabIndex={-1} className="relative z-1 outline-hidden">
           <Hero />
           <Work />
           <Expertise />

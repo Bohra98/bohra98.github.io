@@ -72,10 +72,10 @@ export function Hero() {
       <div
         aria-hidden="true"
         data-hero-grid=""
-        className="drawing-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]"
+        className="drawing-grid pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]"
       />
 
-      <div className="page-x relative grid gap-x-12 gap-y-10 lg:grid-cols-12 [&>*]:min-w-0">
+      <div className="page-x relative grid gap-x-12 gap-y-10 lg:grid-cols-12 *:min-w-0">
         <h1
           id="hero-title"
           className="type-display text-[clamp(2.5rem,1rem+4.3vw,6.75rem)] lg:col-span-12"
@@ -121,14 +121,14 @@ export function Hero() {
             </li>
           </ul>
 
-          <ul aria-label="Live products" className="mt-10 border-t border-ink/15 lg:mt-auto">
+          <ul aria-label="Live products" className="mt-10 border-t rule lg:mt-auto">
             {projects.map((p) => (
-              <li key={p.id} data-hero-product="" className="border-b border-ink/15">
+              <li key={p.id} data-hero-product="" className="border-b rule">
                 <a
                   href={`#${p.id}`}
                   className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4"
                 >
-                  <span className="min-w-0 max-w-full [overflow-wrap:anywhere]">
+                  <span className="min-w-0 max-w-full wrap-anywhere">
                     <span className="type-wide block text-[clamp(1.35rem,1rem+1vw,1.85rem)] leading-none transition-colors duration-ui group-hover:text-accent">
                       {p.name}
                     </span>
@@ -145,7 +145,7 @@ export function Hero() {
 
         {/* The technology ecosystem. The line drawing paints first; the WebGL stage draws over this box once loaded. */}
         <figure data-hero-figure="" className="relative -mx-2 lg:col-span-7 lg:mx-0">
-          <div data-anchor="ecosystem" className="relative aspect-[5/4] w-full lg:aspect-[4/3]">
+          <div data-anchor="ecosystem" className="relative aspect-5/4 w-full lg:aspect-4/3">
             <div
               className={cn(
                 'absolute inset-0 transition-opacity duration-700 ease-out',

@@ -8,8 +8,8 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="border-t border-ink/10 py-24 lg:py-36">
       <div className="page-x">
-        <div className="grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
-          <h2 id="about-title" data-kinetic="" className="type-h2 [perspective:900px] lg:col-span-5">
+        <div className="grid gap-12 lg:grid-cols-12 *:min-w-0">
+          <h2 id="about-title" data-kinetic="" className="type-h2 perspective-[900px] lg:col-span-5">
             {about.heading.split(' ').map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                 <span data-word="" className="inline-block origin-bottom will-change-transform">
@@ -46,7 +46,7 @@ export function About() {
             <Rule className="mt-4" />
             <ul data-stagger="">
               {awards.map((c) => (
-                <li key={c.title} className="border-b border-ink/15 py-4">
+                <li key={c.title} className="border-b rule py-4">
                   <p className="font-medium">{c.title}</p>
                   <p className="mt-0.5 text-[0.95rem] text-muted">{c.detail}</p>
                 </li>
@@ -60,7 +60,7 @@ export function About() {
             <Rule className="mt-4" delay={0.08} />
             <ul data-stagger="" data-delay="0.08">
               {learning.map((c) => (
-                <li key={c.title} className="border-b border-ink/15 py-4">
+                <li key={c.title} className="border-b rule py-4">
                   <p className="font-medium">{c.title}</p>
                   <p className="mt-0.5 text-[0.95rem] text-muted">{c.detail.replace(' · ', ', ').replace(' — ', ' to ')}</p>
                 </li>

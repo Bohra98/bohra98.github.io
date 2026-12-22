@@ -1,8 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 
-// jsdom lacks these browser APIs; framer-motion and the theme hook need them.
-if (!window.matchMedia) {
+// A fixed media environment: no query matches, so tests never depend on jsdom's own
+// matchMedia (which, from jsdom 31, reports "no-preference" and would start the motion).
+{
   Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
     writable: true,
     value: (query: string) => ({
       matches: false,

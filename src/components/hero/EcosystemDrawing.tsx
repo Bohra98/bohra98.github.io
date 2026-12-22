@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { allTechs } from '../../data/ecosystem'
 import { CORE_RADIUS, NODE_RADIUS, SVG_VIEW, restingLayout } from '../../lib/ecosystemLayout'
 import { setFocus } from '../../lib/ecosystemFocus'
@@ -9,11 +9,13 @@ import { markColours, techMark } from '../../lib/techIcons'
  * projected flat. Shown on phones, without WebGL, and while the stage loads.
  * Marks keep their brand colours (adjusted per theme); tapping one shows its note.
  */
+// The resting composition never changes, so it is computed once per page load.
+const { nodes, rings, links } = restingLayout()
+const byId = new Map(nodes.map((n) => [n.id, n]))
+const sorted = [...nodes].sort((a, b) => a.z - b.z)
+const iconSize = NODE_RADIUS * 1.1
+
 export function EcosystemDrawing() {
-  const { nodes, rings, links } = useMemo(restingLayout, [])
-  const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes])
-  const sorted = useMemo(() => [...nodes].sort((a, b) => a.z - b.z), [nodes])
-  const iconSize = NODE_RADIUS * 1.1
 
   return (
     <svg

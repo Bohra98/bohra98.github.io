@@ -60,19 +60,19 @@ export function PhutriGallery({ project: p }: { project: Project }) {
 
   return (
     <div ref={root} className="relative mt-16 lg:mt-8 lg:h-[380vh]">
-      <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
+      <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center">
         {/* Silk backdrop: a soft CSS wash first, the WebGL silk draws over it when available. */}
         <div
           data-anchor="silk-phutri"
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-[6vw] inset-y-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_55%,rgb(184_133_118/0.16),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-[-6vw] inset-y-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_55%,rgb(184_133_118/0.16),transparent_70%)]"
         />
 
-        <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
+        <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center *:min-w-0">
           <ul className="space-y-8 lg:col-span-4">
             {surfaces.map((f) => (
               <li key={f.id} data-ph-item="" className="step-focus">
-                <p className="type-h3 italic [font-stretch:110%]">{f.label}</p>
+                <p className="type-h3 italic font-stretch-110%">{f.label}</p>
                 <p className="mt-2 max-w-[34ch] leading-relaxed text-muted">{f.body}</p>
                 <div className="mt-4 hidden h-px w-full bg-ink/15 lg:block">
                   <div data-ph-bar="" className="h-px w-full bg-accent" />
@@ -91,7 +91,7 @@ export function PhutriGallery({ project: p }: { project: Project }) {
                 <span className="h-2 w-2 rounded-full bg-ink/20" aria-hidden="true" />
                 <span className="drawing-label text-muted">{p.liveLabel}</span>
               </div>
-              <div className="relative aspect-[16/10]">
+              <div className="relative aspect-16/10">
                 {surfaces.map((f, i) => (
                   <div key={f.id} data-ph-desk="" className="absolute inset-0 overflow-hidden" style={{ zIndex: surfaces.length - i }}>
                     {themes.map((t) => (
@@ -114,7 +114,7 @@ export function PhutriGallery({ project: p }: { project: Project }) {
               </div>
             </div>
             <div className="absolute -bottom-10 right-0 w-[22%]">
-              <div className="frame-phone relative aspect-[440/952]">
+              <div className="frame-phone relative aspect-440/952">
                 {surfaces.map((f, i) => (
                   <div key={f.id} data-ph-phone="" className="absolute inset-0 overflow-hidden" style={{ zIndex: surfaces.length - i }}>
                     {themes.map((t) => (

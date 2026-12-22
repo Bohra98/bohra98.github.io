@@ -48,11 +48,11 @@ export function Contact() {
             <a
               href={`mailto:${email}`}
               data-magnetic=""
-              className="link-draw type-display pb-1 text-[clamp(1.35rem,0.85rem+2.2vw,3rem)] text-accent [overflow-wrap:anywhere]"
+              className="link-draw type-display pb-1 text-[clamp(1.35rem,0.85rem+2.2vw,3rem)] text-accent wrap-anywhere"
             >
               {email}
             </a>
-            <button type="button" onClick={copy} className="btn btn-quiet min-w-[8.5rem] px-5 text-[0.95rem]">
+            <button type="button" onClick={copy} className="btn btn-quiet min-w-34 px-5 text-[0.95rem]">
               <AnimatePresence mode="wait" initial={false}>
                 <m.span
                   key={copied ? 'copied' : 'copy'}

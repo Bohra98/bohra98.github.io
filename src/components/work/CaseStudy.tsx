@@ -20,11 +20,11 @@ export function CaseStudy({ project: p }: { project: Project }) {
       <div aria-hidden="true" data-grid-fade="" className="drawing-grid pointer-events-none absolute inset-0" />
       <Rule className="relative" />
 
-      <div className="page-x relative pb-24 pt-24 lg:pb-32 lg:pt-32 [&>*]:min-w-0">
-        <header className="grid gap-x-12 gap-y-8 lg:grid-cols-12 [&>*]:min-w-0">
+      <div className="page-x relative pb-24 pt-24 lg:pb-32 lg:pt-32 *:min-w-0">
+        <header className="grid gap-x-12 gap-y-8 lg:grid-cols-12 *:min-w-0">
           <h3
             id={`${p.id}-title`}
-            className="type-wide text-[clamp(2.25rem,0.25rem+8.4vw,9rem)] [overflow-wrap:anywhere] lg:col-span-12"
+            className="type-wide text-[clamp(2.25rem,0.25rem+8.4vw,9rem)] wrap-anywhere lg:col-span-12"
           >
             {editorial ? <SplitChars text={p.name} /> : <MaskLines lines={[p.name]} />}
           </h3>
@@ -36,7 +36,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
             <dl
               data-stagger=""
               data-delay="0.1"
-              className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-t border-ink/15 pt-2 text-[0.95rem]"
+              className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 border-t rule pt-2 text-[0.95rem]"
             >
               {[
                 ['Category', p.category],

@@ -82,8 +82,8 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
 
   return (
     <div ref={root} className="relative mt-16 lg:mt-8 lg:h-[420vh]">
-      <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
-        <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center [&>*]:min-w-0">
+      <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center">
+        <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center *:min-w-0">
           <ol className="space-y-6 lg:col-span-4 lg:space-y-8">
             {steps.map((s, i) => (
               <li key={s.title} data-ct-step="" className="step-focus flex gap-4">
@@ -97,17 +97,17 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
           </ol>
 
           <figure className="relative lg:col-span-8">
-            <div className="relative aspect-[16/11] [perspective:1800px]">
+            <div className="relative aspect-16/11 perspective-[1800px]">
               {/* Scene 1: the book's pages (decorative). */}
               <div data-ct-layer="book" aria-hidden="true" className="invisible absolute inset-0 hidden place-items-center lg:grid">
-                <div className="relative h-[62%] w-[42%] [transform-style:preserve-3d] [transform:rotateX(52deg)_rotateZ(-24deg)]">
+                <div className="relative h-[62%] w-[42%] transform-3d transform-[rotateX(52deg)_rotateZ(-24deg)]">
                   {[0, 1, 2, 3, 4].map((i) => (
                     <div
                       key={i}
                       data-ct-page=""
-                      className="absolute inset-0 rounded-[3px] border border-ink/15 bg-card shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]"
+                      className="absolute inset-0 rounded-[3px] border rule bg-card shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]"
                     >
-                      <div className="absolute inset-x-[12%] top-[12%] h-[6%] rounded-sm bg-accent/50" />
+                      <div className="absolute inset-x-[12%] top-[12%] h-[6%] rounded-xs bg-accent/50" />
                       <div className="absolute inset-x-[12%] bottom-[12%] top-[24%] bg-[repeating-linear-gradient(to_bottom,rgb(var(--ink)/0.16)_0_2px,transparent_2px_14px)]" />
                     </div>
                   ))}
@@ -135,7 +135,7 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
                   <div
                     key={k}
                     data-ct-kind=""
-                    className="absolute top-[68%] w-[22%] -translate-x-1/2 rounded-xl border border-ink/15 bg-card px-4 py-3 text-center"
+                    className="absolute top-[68%] w-[22%] -translate-x-1/2 rounded-xl border rule bg-card px-4 py-3 text-center"
                     style={{ left: `${20 + i * 30}%` }}
                   >
                     <span className="type-h3 block text-[1.15rem]">{k}</span>
@@ -146,7 +146,7 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
               {/* Scene 3: what comes out, drawn as outlines (not screenshots). */}
               <div data-ct-layer="output" aria-hidden="true" className="invisible absolute inset-0 hidden items-center justify-center gap-[6%] lg:flex">
                 <div data-ct-output="" className="w-[46%] rounded-2xl border border-ink/20 bg-card p-4">
-                  <div className="relative grid aspect-video place-items-center rounded-lg bg-ink/[0.06]">
+                  <div className="relative grid aspect-video place-items-center rounded-lg bg-ink/6">
                     <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-onAccent">
                       <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
                     </span>
@@ -164,16 +164,16 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
                   <p className="drawing-label mt-3 text-muted">Narrated video</p>
                 </div>
                 <div data-ct-output="" className="w-[30%]">
-                  <div className="relative aspect-[4/3]">
+                  <div className="relative aspect-4/3">
                     {[2, 1, 0].map((i) => (
                       <div
                         key={i}
                         className="absolute inset-0 rounded-lg border border-ink/20 bg-card p-3"
                         style={{ transform: `translate(${i * 14}px, ${i * -14}px)` }}
                       >
-                        <div className="h-2 w-1/2 rounded bg-accent/50" />
-                        <div className="mt-3 h-1.5 w-4/5 rounded bg-ink/15" />
-                        <div className="mt-2 h-1.5 w-3/5 rounded bg-ink/15" />
+                        <div className="h-2 w-1/2 rounded-sm bg-accent/50" />
+                        <div className="mt-3 h-1.5 w-4/5 rounded-sm bg-ink/15" />
+                        <div className="mt-2 h-1.5 w-3/5 rounded-sm bg-ink/15" />
                       </div>
                     ))}
                   </div>
@@ -182,7 +182,7 @@ export function ChapterTutorStory({ project: p }: { project: Project }) {
               </div>
 
               {/* Scene 4: the real product. Visible by default; animated only on desktop. */}
-              <div data-ct-product="" className="absolute inset-0 flex items-center [transform-origin:50%_100%]">
+              <div data-ct-product="" className="absolute inset-0 flex items-center origin-[50%_100%]">
                 <div className="frame-browser relative w-full lg:w-[86%]">
                   <div className="flex h-9 items-center gap-2 border-b border-ink/10 px-4">
                     <span className="h-2 w-2 rounded-full bg-ink/20" aria-hidden="true" />

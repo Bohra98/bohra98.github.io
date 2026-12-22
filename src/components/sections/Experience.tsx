@@ -38,7 +38,7 @@ export function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="border-t border-ink/10 py-24 lg:py-36">
-      <div className="page-x grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
+      <div className="page-x grid gap-12 lg:grid-cols-12 *:min-w-0">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <h2 id="experience-title" className="type-h2">
@@ -84,9 +84,9 @@ export function Experience() {
                 </p>
                 <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed">{job.story}</p>
               </div>
-              <ul data-stagger="" data-delay="0.15" className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-3 [&>*]:min-w-0">
+              <ul data-stagger="" data-delay="0.15" className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-3 *:min-w-0">
                 {job.impact.map((imp) => (
-                  <li key={imp.text} className="border-l border-accent/60 pl-4 [overflow-wrap:anywhere]">
+                  <li key={imp.text} className="border-l border-accent/60 pl-4 wrap-anywhere">
                     {imp.metric && <Metric value={imp.metric} className="type-display block text-[2rem] text-ink" />}
                     <span className="mt-1 block text-[0.9375rem] leading-snug text-muted">{imp.text}</span>
                   </li>

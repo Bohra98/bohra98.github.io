@@ -7,7 +7,7 @@ import { skills } from '../data/skills'
 export function Resume() {
   return (
     <div className="min-h-screen bg-bg print:bg-white print:text-black">
-      <div className="mx-auto flex max-w-[52rem] items-center justify-between px-6 pt-6 print:hidden">
+      <div className="mx-auto flex max-w-208 items-center justify-between px-6 pt-6 print:hidden">
         <a href="/" className="text-sm text-muted transition-colors hover:text-ink">
           ← Back to portfolio
         </a>
@@ -20,8 +20,8 @@ export function Resume() {
         </button>
       </div>
 
-      <main className="mx-auto max-w-[52rem] px-6 py-10 text-[0.95rem] leading-relaxed print:max-w-none print:px-0 print:py-0 print:text-[10pt]">
-        <header className="border-b border-ink/15 pb-6 print:border-black/30">
+      <main className="mx-auto max-w-208 px-6 py-10 text-[0.95rem] leading-relaxed print:max-w-none print:px-0 print:py-0 print:text-[10pt]">
+        <header className="border-b rule pb-6 print:border-black/30">
           <h1 className="font-display text-5xl leading-none print:text-[28pt]">{profile.name}</h1>
           <p className="mt-2 text-lg print:text-[12pt]">{hero.eyebrow}</p>
           <p className="mt-3 text-sm text-muted print:text-black/70">
