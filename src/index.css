@@ -2,60 +2,389 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: 1.000 0.000 0;
-  --surface: 0.97 0.006 25;
-  --ink: 0.16 0.006 25;
-  --muted: 0.5 0.014 25;
-  --primary: 0.45 0.19 25;
-  --accent: 0.35 0.08 250;
-  --on-primary: 0.98 0.000 0;
-  color-scheme: light;
-}
-
+/*
+ * Design system: "Drawing room & gallery". See DESIGN.md.
+ *
+ * Colour channels are space-separated RGB so Tailwind can add alpha (bg-ink/10).
+ * The page is warm charcoal with ivory type (dark) or ivory paper with charcoal ink
+ * (light). One accent, brass, marks what you can act on and what is live.
+ * Two rooms keep their own surface in both themes:
+ *   plate – ChapterTutor's drafting table: deep charcoal, a faint drawing grid.
+ *   paper – Phutri's gallery wall: near-white, charcoal ink.
+ * Every text pair is checked to WCAG AA.
+ */
+:root,
 :root[data-theme='dark'] {
-  --bg: 0.09 0.000 0;
-  --surface: 0.16 0.01 25;
-  --ink: 0.96 0.004 25;
-  --muted: 0.62 0.015 25;
-  --primary: 0.62 0.19 25;
-  --accent: 0.52 0.1 250;
-  --on-primary: 0.98 0.000 0;
+  --bg: 22 21 20;
+  --elev: 31 30 28;
+  --surface: 42 40 37;
+  --ink: 238 233 223;
+  --muted: 168 162 151; /* 7.4:1 on bg */
+  --accent: 214 162 78; /* brass, 8.3:1 on bg */
+  --on-accent: 22 21 20;
+  --focus: 214 162 78;
+  --card: 31 30 28;
+
+  --shadow-lift: 0 40px 80px -40px rgb(0 0 0 / 0.75);
   color-scheme: dark;
 }
 
-html {
-  scroll-behavior: auto;
+:root[data-theme='light'] {
+  --bg: 241 237 229;
+  --elev: 233 228 218;
+  --surface: 221 215 203;
+  --ink: 27 26 23;
+  --muted: 92 87 79; /* 6.1:1 on bg */
+  --accent: 133 86 18; /* 5.4:1 on bg */
+  --on-accent: 250 248 243;
+  --focus: 133 86 18;
+  --card: 250 248 243;
+
+  --shadow-lift: 0 40px 80px -44px rgb(40 30 10 / 0.35);
+  color-scheme: light;
 }
 
-body {
-  background-color: oklch(var(--bg));
-  color: oklch(var(--ink));
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+/* Shared tokens. */
+:root {
+  --font-sans: Archivo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Strong ease-out for anything that answers the user; ease-in-out for movement on screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-panel: 280ms;
 }
 
-@keyframes fadeUp {
+/* The resume page is not part of this redesign: it keeps its previous faces and palette. */
+:root[data-page='resume'] {
+  --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+:root[data-page='resume'],
+:root[data-page='resume'][data-theme='dark'] {
+  --bg: 10 10 11;
+  --elev: 17 17 19;
+  --surface: 24 24 27;
+  --ink: 237 232 223;
+  --muted: 163 160 153;
+  --accent: 120 205 235;
+  --on-accent: 6 22 30;
+  --focus: 120 205 235;
+}
+:root[data-page='resume'][data-theme='light'] {
+  --bg: 245 242 236;
+  --elev: 251 249 245;
+  --surface: 235 231 223;
+  --ink: 22 22 26;
+  --muted: 84 82 78;
+  --accent: 10 92 150;
+  --on-accent: 251 249 245;
+  --focus: 10 92 150;
+}
+
+@layer base {
+  html {
+    /* framer-motion's useScroll measures targets against <html>; it must not be static. */
+    position: relative;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(var(--ink) / 0.35) rgb(var(--bg));
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    caret-color: rgb(var(--accent));
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  main {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12 2xl:max-w-[96rem] 2xl:px-16 min-[1920px]:max-w-[112rem] min-[2560px]:max-w-[128rem];
+  }
+
+  /* Resume only. */
+  .eyebrow {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted;
+  }
+
+  /*
+   * Type. Archivo is variable in width; wide settings carry the engineering voice.
+   * Sizes use rem + vw so they still follow browser zoom.
+   */
+  .type-display {
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .type-wide {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+
+
+  .type-h2 {
+    /* Only breaks inside a word when nothing else fits (e.g. 400% zoom). */
+    overflow-wrap: anywhere;
+    font-stretch: 108%;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 4rem);
+  }
+
+  .type-h3 {
+    font-stretch: 104%;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+  }
+
+  .lede {
+    @apply text-muted;
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  /* Drawing labels: the one place monospace appears, as on a technical drawing. */
+  .drawing-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+
+  /* A faint drafting grid: 8 small squares to one major square. */
+  .drawing-grid {
+    background-image:
+      linear-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(rgb(var(--ink) / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink) / 0.025) 1px, transparent 1px);
+    background-size:
+      8rem 8rem,
+      8rem 8rem,
+      1rem 1rem,
+      1rem 1rem;
+    background-position: -1px -1px;
+  }
+
+  .rule {
+    @apply border-ink/15;
+  }
+
+  /* Browser frame: a hairline and a quiet address bar, no fake chrome. */
+  .frame-browser {
+    @apply overflow-hidden rounded-xl bg-surface ring-1 ring-ink/15;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .frame-phone {
+    @apply overflow-hidden rounded-[2rem] bg-[#0e0e0d] p-[3%] ring-1 ring-white/10;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .frame-phone > img {
+    @apply block h-auto w-full rounded-[1.6rem];
+  }
+
+
+  .btn {
+    @apply inline-flex min-h-[2.875rem] max-w-full items-center justify-center gap-2 rounded-full px-6 text-center text-base font-medium [overflow-wrap:anywhere];
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    @apply bg-accent text-onAccent hover:bg-accent/85;
+  }
+
+  .btn-quiet {
+    @apply text-ink ring-1 ring-inset ring-ink/25 hover:bg-ink/[0.06];
+  }
+
+  /* Underline that draws in from the left on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-panel) var(--ease-out);
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Engineering DNA: the selected discipline's links carry a flowing dash. */
+.dna-flow {
+  stroke-dasharray: 0.035 0.025;
+  animation: dna-flow 3s linear infinite;
+}
+@keyframes dna-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.dna-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dna-halo 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes dna-halo {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    opacity: 0.9;
+    transform: scale(0.6);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.dna-in {
+  animation: dna-in 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes dna-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
-.reveal {
-  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Theme switch: the new theme spills out from the toggle (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Theme-matched screenshots: render both, show the one for the active theme. */
+:root[data-theme='dark'] .only-light,
+:root[data-theme='light'] .only-dark {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    --bg: 255 255 255;
+    --elev: 255 255 255;
+    --surface: 245 245 245;
+    --ink: 0 0 0;
+    --muted: 60 60 60;
+    --accent: 0 0 0;
+    color-scheme: light;
+  }
+
+  @page {
+    margin: 14mm 16mm;
+  }
+}
+
+/* Story steps: the current step reads in ink, the rest in muted (still AA).
+   GSAP tweens --on between 0 and 1; color, not opacity, so text never drops below contrast. */
+.step-focus {
+  --on: 1;
+  color: color-mix(in srgb, rgb(var(--ink)) calc(var(--on) * 100%), rgb(var(--muted)));
+}
+
+/* Hero ecosystem callout: card above a leader line that points at the medallion. */
+.tech-tip[data-flip='true'] .tech-tip-leader {
+  margin-left: auto;
+}
+.tech-tip-card {
+  animation: tech-tip-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes tech-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-tip-card {
+    animation: none;
+  }
+}
+
+/* Ecosystem drawing: brand-coloured marks, adjusted per theme for contrast. */
+.eco-mark {
+  fill: var(--mark-light);
+}
+:root[data-theme='dark'] .eco-mark {
+  fill: var(--mark-dark);
 }

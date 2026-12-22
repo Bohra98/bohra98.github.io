@@ -113,3 +113,11 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# responsive-audit skill output
+.audit/
+.claude/
+.impeccable/
+DESIGN.md
+PRODUCT.md
+skills-lock.json

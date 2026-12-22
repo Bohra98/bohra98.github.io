@@ -5,18 +5,13 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/',
   plugins: [react()],
-  optimizeDeps: {
-    include: [
-      'react',
-      'react-dom',
-      'react-dom/client',
-      'framer-motion',
-      'gsap',
-      'lenis',
-      'three',
-      '@react-three/fiber',
-      '@react-three/drei',
-    ],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        resume: 'resume.html',
+      },
+    },
   },
   server: {
     watch: {

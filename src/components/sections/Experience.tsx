@@ -1,86 +1,115 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { experience } from '../../data/experience'
+import { useRef } from 'react'
+import { earlier, experience } from '../../data/experience'
+import { MaskLines, Metric, Reveal } from '../motion/Reveal'
+import { gsap, ScrollTrigger, useGSAP } from '../../lib/motion/gsap'
+import { media } from '../../lib/motion/tokens'
 
-gsap.registerPlugin(ScrollTrigger)
+const nodeClass =
+  'absolute -left-6 h-[11px] w-[11px] rounded-full border border-ink/30 bg-bg transition-[background-color,border-color,transform] duration-panel ease-out group-[.is-active]:scale-125 group-[.is-active]:border-accent group-[.is-active]:bg-accent sm:-left-12'
 
 export function Experience() {
-  const railRef = useRef<HTMLDivElement>(null)
-  const progressRef = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLOListElement>(null)
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (!railRef.current || !progressRef.current) return
+  useGSAP(
+    () => {
+      // Highlight the role in the middle of the screen. This is state, not
+      // decoration, so it runs with reduced motion too.
+      gsap.utils.toArray<HTMLElement>('[data-job]').forEach((job) => {
+        ScrollTrigger.create({ trigger: job, start: 'top 60%', end: 'bottom 60%', toggleClass: 'is-active' })
+      })
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        progressRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: railRef.current,
-            start: 'top center',
-            end: 'bottom center',
-            scrub: 0.3,
+      // The line draws down the career as you scroll through it.
+      const mm = gsap.matchMedia()
+      mm.add(media.motion, () => {
+        gsap.fromTo(
+          '[data-timeline-progress]',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: list.current, start: 'top 60%', end: 'bottom 60%', scrub: 0.4 },
           },
-        },
-      )
-    })
-
-    return () => ctx.revert()
-  }, [])
+        )
+      })
+      return () => mm.revert()
+    },
+    { scope: list },
+  )
 
   return (
-    <section id="experience" className="px-8 py-32 md:px-16">
-      <div className="mb-16">
-        <div className="mb-4 text-[0.65rem] uppercase tracking-[0.2em] text-primary">// Work history</div>
-        <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-extrabold tracking-tight">Experience</h2>
-      </div>
+    <section id="experience" aria-labelledby="experience-title" className="border-t border-ink/10 py-24 lg:py-36">
+      <div className="page-x grid gap-12 lg:grid-cols-12 [&>*]:min-w-0">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 id="experience-title" className="type-h2">
+              <MaskLines lines={['Six years,', 'three companies.']} />
+            </h2>
+            <Reveal delay={0.15}>
+              <p className="lede mt-5 max-w-[34ch]">
+                From a WebRTC platform to insurance microservices to a micro-frontend platform. The full
+                list of bullets lives on the{' '}
+                <a href="/resume.html" className="text-accent underline underline-offset-4">
+                  resume
+                </a>
+                .
+              </p>
+            </Reveal>
+          </div>
+        </div>
 
-      <div ref={railRef} className="relative pl-6 md:pl-[180px]">
-        <div className="absolute left-0 top-0 hidden h-full w-px bg-ink/10 md:left-[174px] md:block" />
-        <div
-          ref={progressRef}
-          className="absolute left-0 top-0 hidden h-full w-px origin-top bg-primary md:left-[174px] md:block"
-        />
+        <ol ref={list} className="relative pl-6 sm:pl-12 lg:col-span-8">
+          {/* Track and progress line, centred on the nodes. */}
+          <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-2 w-px bg-ink/15" />
+          <span
+            aria-hidden="true"
+            data-timeline-progress=""
+            className="absolute bottom-0 left-[5px] top-2 w-px origin-top bg-accent/80"
+          />
 
-        {experience.map((entry) => (
-          <article key={entry.id} className="border-b border-ink/10 py-10 md:grid md:grid-cols-[180px_1fr] md:gap-12">
-            <div className="mb-2 text-xs text-muted md:pr-8 md:text-right">
-              <strong className="mb-1 block font-display text-sm font-bold text-ink">{entry.company}</strong>
-              {entry.period}
-              <br />
-              {entry.location}
-            </div>
-            <div>
-              <div className="mb-1 font-display text-xl font-bold">{entry.role}</div>
-              <div className="mb-4 text-xs tracking-wider text-primary">
-                {entry.company.toUpperCase()} · {entry.tenure}
+          {experience.map((job) => (
+            <li key={job.id} data-job="" className="group relative pb-16">
+              <span aria-hidden="true" className={`${nodeClass} top-[0.55rem]`} />
+              <div data-reveal="">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="type-h3 transition-colors duration-panel group-[.is-active]:text-accent">
+                    {job.company}
+                  </h3>
+                  <p className="text-sm tabular-nums text-muted">
+                    <time dateTime={job.start}>{job.period.split(' — ')[0]}</time> to{' '}
+                    {job.end ? <time dateTime={job.end}>{job.period.split(' — ')[1]}</time> : 'now'}
+                  </p>
+                </div>
+                <p className="mt-1 text-muted">
+                  {job.role}, {job.location}
+                </p>
+                <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed">{job.story}</p>
               </div>
-              <ul className="mb-4 flex flex-col gap-2">
-                {entry.bullets.map((bullet, i) => (
-                  <li key={i} className="relative pl-5 text-[0.8rem] leading-relaxed text-muted">
-                    <span className="absolute left-0 text-primary">→</span>
-                    {bullet}
+              <ul data-stagger="" data-delay="0.15" className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-3 [&>*]:min-w-0">
+                {job.impact.map((imp) => (
+                  <li key={imp.text} className="border-l border-accent/60 pl-4 [overflow-wrap:anywhere]">
+                    {imp.metric && <Metric value={imp.metric} className="type-display block text-[2rem] text-ink" />}
+                    <span className="mt-1 block text-[0.9375rem] leading-snug text-muted">{imp.text}</span>
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-1.5">
-                {entry.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-sm border border-primary/15 bg-primary/10 px-2.5 py-1 text-[0.6rem] uppercase tracking-wider text-primary"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            </li>
+          ))}
+
+          <li data-job="" className="group relative">
+            <span aria-hidden="true" className={`${nodeClass} top-[0.45rem]`} />
+            <div data-reveal="">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="text-lg font-semibold tracking-tight transition-colors duration-panel group-[.is-active]:text-accent">
+                  {earlier.company}, <span className="font-normal text-muted">{earlier.role}</span>
+                </h3>
+                <p className="text-sm tabular-nums text-muted">
+                  <time dateTime={earlier.start}>Aug 2019</time> to <time dateTime={earlier.end}>Feb 2020</time>
+                </p>
               </div>
+              <p className="mt-2 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">{earlier.detail}</p>
             </div>
-          </article>
-        ))}
+          </li>
+        </ol>
       </div>
     </section>
   )

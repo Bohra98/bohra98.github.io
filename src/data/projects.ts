@@ -1,60 +1,134 @@
-import type { ProjectEntry } from './types'
+import type { Feature, Project, Screenshot } from './types'
 
-export const projects: ProjectEntry[] = [
-  {
-    id: 'chaptertutor',
-    name: 'ChapterTutor',
-    company: 'chaptertutor.com',
-    period: 'Live',
-    emoji: '🎬',
-    featured: true,
-    description:
-      'An end-to-end AI learning platform, live at chaptertutor.com, that transforms textbook PDFs into narrated educational videos through a five-stage AI pipeline.',
-    highlights: [
-      'Shipped an end-to-end AI learning platform, live at chaptertutor.com, that transforms textbooks into narrated educational videos, built with OpenAI, FastAPI, React, and Google Cloud (GKE).',
-      'Designed a five-stage AI pipeline — chapter extraction, topic detection, slide generation, narration, video composition — turning raw textbook PDFs into finished videos.',
-      'Reduced OpenAI API call volume by optimizing prompts for consistent, structured outputs.',
-      'Engineered PDF-understanding workflows supporting textbooks, reference books, and varied document formats.',
-    ],
-    tech: ['OpenAI API', 'FastAPI', 'React', 'Google Cloud (GKE)'],
-    challenge:
-      'Turning a raw textbook PDF into a finished narrated video means chaining several different AI capabilities — extraction, understanding, generation, speech, video — into one reliable pipeline, not just calling a single model.',
-    decision:
-      'Designed a five-stage pipeline — chapter extraction, topic detection, slide generation, narration, and video composition — with prompts optimized for consistent, structured outputs to keep OpenAI API call volume down.',
-    result:
-      'ChapterTutor is live at chaptertutor.com, converting textbook PDFs across multiple formats into finished narrated educational videos end to end.',
-    metrics: [{ label: 'Pipeline stages', value: '5' }],
-    architecture: [
-      'Chapter Extraction',
-      'Topic Detection',
-      'Slide Generation',
-      'Narration (TTS)',
-      'Video Composition',
-    ],
+/*
+ * Product overviews only. Checked against the live sites in December 2026.
+ * How each product works inside (pipelines, architecture, trade-offs) is kept
+ * off the site on purpose: the owner treats it as private.
+ */
+
+function shot(base: string, alt: string, caption: string, w = 1600, h = 1000): Screenshot {
+  return {
+    src: `/work/${base}-960.webp`,
+    srcSet: `/work/${base}-960.webp 960w, /work/${base}-1600.webp 1600w`,
+    width: w,
+    height: h,
+    alt,
+    caption,
+  }
+}
+
+function mobileShot(file: string, alt: string, caption: string): Screenshot {
+  return {
+    src: `/work/${file}`,
+    srcSet: `/work/${file} 520w`,
+    width: 520,
+    height: 1125,
+    alt,
+    caption,
+  }
+}
+
+export const chaptertutor: Project = {
+  id: 'chaptertutor',
+  name: 'ChapterTutor',
+  tagline: 'Turn any book into narrated video.',
+  category: 'AI learning platform',
+  summary:
+    'Upload a textbook, novel or comic. ChapterTutor turns every chapter into a narrated video, with a slide deck you can download.',
+  liveUrl: 'https://chaptertutor.com',
+  liveLabel: 'chaptertutor.com',
+  statusLine: 'Live',
+  role: 'Solo: product, design, frontend, backend, infrastructure',
+  desktop: shot(
+    'chaptertutor-desktop-light',
+    'ChapterTutor home page: the headline “Turn any book into narrated video.”, a document-type selector and a drop zone for PDF, EPUB, Kindle and comic files.',
+    'chaptertutor.com, live.',
+  ),
+  mobile: mobileShot(
+    'chaptertutor-mobile.webp',
+    'ChapterTutor on a phone: the same upload flow in a single column.',
+    'Mobile upload flow',
+  ),
+  medium: 'Python, FastAPI, React, Google Cloud. Live.',
+  featuresTitle: 'One upload, three kinds of book',
+  features: [
+    {
+      id: 'documents',
+      label: 'Documents',
+      body: 'Textbooks, manuals and reports become topic-by-topic video lessons.',
+    },
+    {
+      id: 'novels',
+      label: 'Novels',
+      body: 'Stories retold chapter by chapter, through their characters and scenes.',
+    },
+    {
+      id: 'comics',
+      label: 'Comics',
+      body: 'Comics brought to life panel by panel, with a voice for each main character.',
+    },
+  ],
+  stack: ['Python', 'FastAPI', 'React', 'Vite', 'OpenAI', 'Google Cloud Run', 'Vercel'],
+}
+
+/** In-app Phutri screens (demo account), light and dark, desktop and phone. */
+function phutriShots(id: string, alt: string): NonNullable<Feature['shots']> {
+  const d = (t: 'light' | 'dark') => ({
+    src: `/work/phutri-${id}-${t}-960.webp`,
+    srcSet: `/work/phutri-${id}-${t}-960.webp 960w, /work/phutri-${id}-${t}-1600.webp 1600w`,
+  })
+  return {
+    alt,
+    desktop: { light: d('light'), dark: d('dark') },
+    mobile: { light: `/work/phutri-${id}-light-mobile.webp`, dark: `/work/phutri-${id}-dark-mobile.webp` },
+  }
+}
+
+export const phutri: Project = {
+  id: 'phutri',
+  name: 'Phutri',
+  tagline: 'Style that knows you, inside out.',
+  category: 'AI fashion and wardrobe assistant',
+  summary:
+    'An AI personal stylist. Ask what to wear, see the outfit before you buy it, and keep your wardrobe in one place.',
+  liveUrl: 'https://phutri.com',
+  liveLabel: 'phutri.com',
+  statusLine: 'Live since Oct 2026',
+  role: 'Solo: product, design, frontend, backend, infrastructure',
+  desktop: shot(
+    'phutri-chat-light',
+    'Phutri stylist chat answering “What should I wear to a Diwali dinner?” with a navy kurta from the wardrobe, embroidered juttis and oxidised jhumkas to shop.',
+    'phutri.com, live. Shown with a demo account.',
+  ),
+  mobile: {
+    ...mobileShot('phutri-chat-light-mobile.webp', 'Phutri stylist chat on a phone.', 'Mobile, installable as a PWA'),
+    srcSet: '/work/phutri-chat-light-mobile.webp 440w',
+    width: 440,
+    height: 952,
   },
-  {
-    id: 'phutri',
-    name: 'Phutri',
-    company: 'phutri.com',
-    period: 'In Development',
-    emoji: '👗',
-    featured: false,
-    description:
-      'An AI-powered personal styling platform combining Vision LLMs and vector search for wardrobe understanding and outfit recommendations.',
-    highlights: [
-      'Built an AI-powered personal styling platform combining Vision LLMs, FastAPI, and vector search.',
-      'Designed wardrobe embedding and retrieval workflows using pgvector for style-similarity search.',
-      'Built AI outfit-recommendation pipelines using Gemini Vision and multimodal reasoning.',
-      'Deployed production-ready APIs on Railway and Vercel.',
-    ],
-    tech: ['FastAPI', 'Gemini Vision', 'pgvector', 'Railway', 'Vercel'],
-    challenge:
-      "Recommending outfits well requires understanding a user's actual wardrobe visually and matching pieces by style similarity, not just tags or categories — a plain keyword search over clothing items doesn't capture that.",
-    decision:
-      'Used Gemini Vision for multimodal garment understanding and stored wardrobe items as embeddings in pgvector, so outfit recommendations come from style-similarity search over the vector space instead of rigid category matching.',
-    result:
-      'APIs are deployed on Railway and Vercel, with wardrobe embedding, retrieval, and outfit-recommendation pipelines running end to end as the platform continues development.',
-    metrics: [],
-    architecture: ['Vision LLM (Gemini)', 'Wardrobe Embeddings (pgvector)', 'FastAPI Backend', 'Recommendation Engine'],
-  },
-]
+  medium: 'Next.js, FastAPI, PostgreSQL. Live since Oct 2026.',
+  featuresTitle: 'Three surfaces, one profile',
+  features: [
+    {
+      id: 'chat',
+      label: 'Stylist chat',
+      body: 'Outfit advice for the occasion and budget, built around what you already own.',
+      shots: phutriShots('chat', 'Phutri stylist chat answering "What should I wear to a Diwali dinner?" with a kurta from the wardrobe plus footwear and jewellery to shop'),
+    },
+    {
+      id: 'visualization',
+      label: 'AI Visualization',
+      body: 'See glasses, jewellery and clothes on you before you buy.',
+      shots: phutriShots('visualization', 'Phutri AI Visualization: live camera or photo upload beside a catalogue filtered by city, store and colour, marked Live AR or AI Try-On'),
+    },
+    {
+      id: 'wardrobe',
+      label: 'Your Wardrobe',
+      body: 'Add your clothes once, then plan outfits and track what you wear.',
+      shots: phutriShots('wardrobe', 'Phutri Your Wardrobe: a closet grid with category, season and colour filters and how often each piece was worn'),
+    },
+  ],
+  stack: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Gemini', 'Vercel', 'Railway'],
+}
+
+export const projects: Project[] = [chaptertutor, phutri]

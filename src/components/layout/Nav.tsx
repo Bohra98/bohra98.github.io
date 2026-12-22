@@ -1,109 +1,160 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, m } from 'framer-motion'
+import { contact, nav, profile } from '../../data/site'
 import { useActiveSection } from '../../hooks/useActiveSection'
-import { useClock } from '../../hooks/useClock'
 import { cn } from '../../lib/cn'
 import { ThemeToggle } from '../ui/ThemeToggle'
 
-const links = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'internship', label: 'Internship' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Impact' },
-  { id: 'certs', label: 'Certs' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
-]
-
-const linkIds = links.map((l) => l.id)
+const ids = nav.map((item) => item.id)
+const ease = [0.23, 1, 0.32, 1] as const
 
 export function Nav() {
-  const active = useActiveSection(linkIds)
+  const active = useActiveSection(ids)
   const [open, setOpen] = useState(false)
-  const time = useClock('Asia/Kolkata')
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const firstLink = useRef<HTMLAnchorElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    firstLink.current?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    const onResize = () => window.innerWidth >= 768 && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [open])
 
   return (
     <>
-      <div className="fixed left-6 top-6 z-[100] hidden text-xs text-muted lg:block">
-        Asia/Kolkata
-      </div>
-      <div className="fixed right-6 top-6 z-[100] hidden font-display text-xs tabular-nums text-muted lg:block">
-        {time}
-      </div>
-
-      <nav className="fixed inset-x-0 top-4 z-[100] flex justify-center px-4">
-        <div className="flex items-center gap-1 rounded-full border border-ink/10 bg-surface/90 px-2 py-2 shadow-lg shadow-ink/5 backdrop-blur-xl">
-          <a
-            href="#hero"
-            className="flex h-8 w-8 items-center justify-center rounded-full font-display text-sm font-bold text-primary hover:bg-ink/5"
-          >
-            YB
+      {/* Clear over the hero; a translucent bar with a hairline once the page moves. */}
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-panel ease-out',
+          scrolled || open ? 'border-ink/10 bg-bg/75 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent',
+        )}
+      >
+        <nav aria-label="Primary" data-nav-entrance="" className="page-x flex h-14 items-center justify-between gap-6">
+          <a href="#top" className="text-[0.9375rem] font-semibold tracking-tight [font-stretch:112%]">
+            {profile.name}
+            <span className="sr-only">, back to top</span>
           </a>
 
-          <ul className="hidden items-center gap-0.5 md:flex">
-            {links.map((link) => (
-              <li key={link.id}>
+          <div className="flex items-center gap-1">
+            <ul className="hidden items-center gap-1 md:flex">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={active === item.id ? 'location' : undefined}
+                    className={cn(
+                      'relative block px-3 py-2 text-sm transition-colors duration-ui',
+                      active === item.id ? 'text-ink' : 'text-muted hover:text-ink',
+                    )}
+                  >
+                    {item.label}
+                    {active === item.id && (
+                      <m.span
+                        layoutId="nav-active"
+                        aria-hidden="true"
+                        className="absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-accent"
+                        transition={{ duration: 0.35, ease }}
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+              <li>
                 <a
-                  href={`#${link.id}`}
-                  className={cn(
-                    'block rounded-full px-4 py-1.5 text-xs font-medium transition-colors',
-                    active === link.id
-                      ? 'bg-ink text-bg'
-                      : 'text-muted hover:bg-ink/5 hover:text-ink',
-                  )}
-                  aria-current={active === link.id ? 'true' : undefined}
+                  href={contact.resume}
+                  className="ml-3 inline-flex h-8 items-center rounded-full px-4 text-sm font-medium text-ink ring-1 ring-inset ring-ink/25 transition-[background-color,transform] duration-ui ease-out hover:bg-ink/[0.06] active:scale-[0.97]"
                 >
-                  {link.label}
+                  Resume
                 </a>
               </li>
-            ))}
-          </ul>
+            </ul>
 
-          <div className="hidden h-5 w-px bg-ink/10 md:block" />
-          <ThemeToggle />
+            <ThemeToggle />
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-8 w-8 flex-col items-center justify-center gap-1 rounded-full hover:bg-ink/5 md:hidden"
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="grid h-10 w-10 place-items-center md:hidden"
+            >
+              <span className="relative block h-2.5 w-4" aria-hidden="true">
+                <span
+                  className={cn(
+                    'absolute left-0 top-0 h-[1.5px] w-4 bg-ink transition-transform duration-ui ease-out',
+                    open && 'translate-y-[4.5px] rotate-45',
+                  )}
+                />
+                <span
+                  className={cn(
+                    'absolute bottom-0 left-0 h-[1.5px] w-4 bg-ink transition-transform duration-ui ease-out',
+                    open && '-translate-y-[4.5px] -rotate-45',
+                  )}
+                />
+              </span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Outside <header>: its backdrop-filter would become the containing block for this fixed panel. */}
+      <AnimatePresence>
+        {open && (
+          <m.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.24, ease }}
+            className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-bg md:hidden"
           >
-            <span
-              className={cn(
-                'h-px w-4 bg-ink transition-transform',
-                open && 'translate-y-[3px] rotate-45',
-              )}
-            />
-            <span
-              className={cn(
-                'h-px w-4 bg-ink transition-transform',
-                open && '-translate-y-[3px] -rotate-45',
-              )}
-            />
-          </button>
-        </div>
-      </nav>
-
-      {open && (
-        <div className="fixed inset-x-4 top-20 z-[99] rounded-2xl border border-ink/10 bg-surface/95 p-2 shadow-lg backdrop-blur-xl md:hidden">
-          <ul className="flex flex-col gap-1">
-            {links.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    'block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors',
-                    active === link.id ? 'bg-ink text-bg' : 'text-muted hover:bg-ink/5 hover:text-ink',
-                  )}
-                >
-                  {link.label}
+            <ul className="page-x flex flex-col pt-6">
+              {nav.map((item, i) => (
+                <li key={item.id}>
+                  <a
+                    ref={i === 0 ? firstLink : undefined}
+                    href={`#${item.id}`}
+                    onClick={() => setOpen(false)}
+                    className="type-display block py-3 text-[2rem]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-6">
+                <a href={contact.resume} className="btn btn-primary" onClick={() => setOpen(false)}>
+                  Resume
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
-      )}
+            </ul>
+          </m.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }

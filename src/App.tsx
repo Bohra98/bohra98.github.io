@@ -1,41 +1,49 @@
-import { useLenis } from './hooks/useLenis'
-import { GrainOverlay } from './components/layout/GrainOverlay'
-import { AuroraBackground } from './components/layout/AuroraBackground'
-import { ScrollProgress } from './components/layout/ScrollProgress'
+import { useRef } from 'react'
+import { LazyMotion, MotionConfig, domMax } from 'framer-motion'
+import { useScrollMotion } from './lib/motion/useScrollMotion'
+import { StageHost } from './three/StageHost'
 import { Nav } from './components/layout/Nav'
 import { Footer } from './components/layout/Footer'
+import { ScrollProgress } from './components/layout/ScrollProgress'
 import { Hero } from './components/hero/Hero'
-import { About } from './components/sections/About'
+import { Work } from './components/sections/Work'
 import { Experience } from './components/sections/Experience'
-import { Internship } from './components/sections/Internship'
-import { Projects } from './components/sections/Projects'
-import { Achievements } from './components/sections/Achievements'
-import { Certs } from './components/sections/Certs'
-import { Education } from './components/sections/Education'
+import { About } from './components/sections/About'
+import { Expertise } from './components/sections/Expertise'
 import { Contact } from './components/sections/Contact'
 
 function App() {
-  useLenis()
+  // GSAP drives scroll motion for everything inside this root. Framer Motion is
+  // kept only for small interactive pieces (nav underline, menu, copy label).
+  const root = useRef<HTMLDivElement>(null)
+  useScrollMotion(root)
 
   return (
-    <>
-      <GrainOverlay />
-      <AuroraBackground />
-      <ScrollProgress />
-      <Nav />
-      <div className="relative z-10">
-        <Hero />
-        <About />
-        <Experience />
-        <Internship />
-        <Projects />
-        <Achievements />
-        <Certs />
-        <Education />
-        <Contact />
+    <LazyMotion features={domMax} strict>
+      <MotionConfig reducedMotion="user">
+        <div ref={root}>
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        {/* One shared WebGL canvas, fixed behind the page, loaded after first paint. */}
+        <StageHost />
+        <ScrollProgress />
+        <Nav />
+        <main id="main" tabIndex={-1} className="relative z-[1] outline-none">
+          <Hero />
+          <Work />
+          <Expertise />
+          <Experience />
+          <About />
+          <Contact />
+        </main>
         <Footer />
-      </div>
-    </>
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   )
 }
 

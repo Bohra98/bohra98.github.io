@@ -1,21 +1,39 @@
 import type { Config } from 'tailwindcss'
 
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`
+
 export default {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './resume.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        bg: 'oklch(var(--bg) / <alpha-value>)',
-        surface: 'oklch(var(--surface) / <alpha-value>)',
-        ink: 'oklch(var(--ink) / <alpha-value>)',
-        muted: 'oklch(var(--muted) / <alpha-value>)',
-        primary: 'oklch(var(--primary) / <alpha-value>)',
-        accent: 'oklch(var(--accent) / <alpha-value>)',
-        onPrimary: 'oklch(var(--on-primary) / <alpha-value>)',
+        bg: token('bg'),
+        elev: token('elev'),
+        surface: token('surface'),
+        card: token('card'),
+        ink: token('ink'),
+        muted: token('muted'),
+        accent: token('accent'),
+        onAccent: token('on-accent'),
       },
       fontFamily: {
-        display: ['Fraunces', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        // The site uses Archivo (`sans`) and JetBrains Mono for drawing labels; the resume maps `display` to its own serif.
+        display: ['var(--font-serif)'],
+        serif: ['var(--font-serif)'],
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)'],
+      },
+      maxWidth: {
+        page: '84rem',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
+      },
+      transitionDuration: {
+        press: '140ms',
+        ui: '200ms',
+        panel: '280ms',
       },
     },
   },

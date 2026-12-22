@@ -1,28 +1,118 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      (function () {
-        var stored = localStorage.getItem('theme');
-        var theme = stored === 'dark' || stored === 'light'
-          ? stored
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
     <meta charset="UTF-8" />
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yuvraj Bohra — Senior Software Engineer</title>
-    <meta name="description" content="Senior Software Engineer building enterprise platforms in React, Node.js, and GraphQL — now extending into production AI systems." />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#fff8f6" />
+    <title>
+      Yuvraj Bohra — Senior Full-Stack Engineer · Frontend Architecture · AI Engineering
+    </title>
+    <meta
+      name="description"
+      content="Yuvraj Bohra is a senior full-stack engineer with 6+ years in React, TypeScript and Node.js. He designs and ships AI products end to end, including ChapterTutor and Phutri."
+    />
+    <link rel="canonical" href="https://bohra98.github.io/" />
+    <meta name="author" content="Yuvraj Bohra" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1ede5" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bohra98.github.io/" />
+    <meta property="og:site_name" content="Yuvraj Bohra" />
+    <meta property="og:title" content="Yuvraj Bohra — Senior Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Frontend architecture, full-stack depth, and two live AI products: ChapterTutor and Phutri."
+    />
+    <meta property="og:image" content="https://bohra98.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Yuvraj Bohra — Senior Full-Stack Engineer, Frontend Architecture, AI Engineering"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yuvraj Bohra — Senior Full-Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Frontend architecture, full-stack depth, and two live AI products: ChapterTutor and Phutri."
+    />
+    <meta name="twitter:image" content="https://bohra98.github.io/og-image.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking first paint; system fallbacks show until they arrive. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap"
+      onload="
+        this.onload = null
+        this.rel = 'stylesheet'
+      "
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yuvraj Bohra",
+        "url": "https://bohra98.github.io/",
+        "jobTitle": "Senior Full-Stack Engineer",
+        "worksFor": { "@type": "Organization", "name": "Coforge" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bengaluru",
+          "addressCountry": "IN"
+        },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Gujarat Technological University" },
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Python",
+          "FastAPI",
+          "Frontend architecture",
+          "AI engineering"
+        ],
+        "sameAs": ["https://github.com/Bohra98", "https://www.linkedin.com/in/yuvrajbohra/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif">
+        Yuvraj Bohra — Senior Full-Stack Engineer. This site needs JavaScript. You can reach me on
+        <a href="https://www.linkedin.com/in/yuvrajbohra/">LinkedIn</a> or
+        <a href="https://github.com/Bohra98">GitHub</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
